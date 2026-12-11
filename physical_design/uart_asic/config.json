@@ -1,0 +1,16 @@
+{
+    "DESIGN_NAME": "uart_top",
+    "VERILOG_FILES": [
+        "dir::src/baud_rate_generator.v",
+        "dir::src/uart_transmitter.v",
+        "dir::src/uart_top.v"
+    ],
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 20,
+    "PDK": "sky130A",
+    "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+    "FP_SIZING": "absolute",
+    "DIE_AREA": [0, 0, 160, 160],
+    "CORE_AREA": [20, 20, 140, 140],
+    "FP_PIN_ORDER_CFG": "dir::pin_order.cfg"
+}

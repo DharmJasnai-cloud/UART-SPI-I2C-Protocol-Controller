@@ -1,0 +1,21 @@
+# OpenLane generated run directories
+physical_design/**/runs/
+
+# Compiled simulation executables
+*.vvp
+physical_design/uart_asic/power_analysis/uart_gatelevel_sim
+
+# Large gate-level switching activity file
+physical_design/uart_asic/power_analysis/uart_gatelevel.vcd
+
+# Temporary files
+*.tmp
+*~
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Duplicate diagnostic power log
+physical_design/uart_asic/power_analysis/power_scope_test.log

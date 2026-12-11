@@ -1,0 +1,74 @@
+VCD info: dumpfile physical_design/uart_asic/power_analysis/uart_gatelevel.vcd opened for output.
+
+Starting UART test 1: Data = 00
+PASS: Busy HIGH for 00
+PASS: Start bit for 00
+PASS: 00 Data bit 0 = 0
+PASS: 00 Data bit 1 = 0
+PASS: 00 Data bit 2 = 0
+PASS: 00 Data bit 3 = 0
+PASS: 00 Data bit 4 = 0
+PASS: 00 Data bit 5 = 0
+PASS: 00 Data bit 6 = 0
+PASS: 00 Data bit 7 = 0
+PASS: Stop bit for 00
+PASS: Busy LOW for 00
+
+Starting UART test 2: Data = ff
+PASS: Busy HIGH for ff
+PASS: Start bit for ff
+PASS: ff Data bit 0 = 1
+PASS: ff Data bit 1 = 1
+PASS: ff Data bit 2 = 1
+PASS: ff Data bit 3 = 1
+PASS: ff Data bit 4 = 1
+PASS: ff Data bit 5 = 1
+PASS: ff Data bit 6 = 1
+PASS: ff Data bit 7 = 1
+PASS: Stop bit for ff
+PASS: Busy LOW for ff
+
+Starting UART test 3: Data = 55
+PASS: Busy HIGH for 55
+PASS: Start bit for 55
+PASS: 55 Data bit 0 = 1
+PASS: 55 Data bit 1 = 0
+PASS: 55 Data bit 2 = 1
+PASS: 55 Data bit 3 = 0
+PASS: 55 Data bit 4 = 1
+PASS: 55 Data bit 5 = 0
+PASS: 55 Data bit 6 = 1
+PASS: 55 Data bit 7 = 0
+PASS: Stop bit for 55
+PASS: Busy LOW for 55
+
+Starting UART test 4: Data = aa
+PASS: Busy HIGH for aa
+PASS: Start bit for aa
+PASS: aa Data bit 0 = 0
+PASS: aa Data bit 1 = 1
+PASS: aa Data bit 2 = 0
+PASS: aa Data bit 3 = 1
+PASS: aa Data bit 4 = 0
+PASS: aa Data bit 5 = 1
+PASS: aa Data bit 6 = 0
+PASS: aa Data bit 7 = 1
+PASS: Stop bit for aa
+PASS: Busy LOW for aa
+
+Starting UART test 5: Data = a5
+PASS: Busy HIGH for a5
+PASS: Start bit for a5
+PASS: a5 Data bit 0 = 1
+PASS: a5 Data bit 1 = 0
+PASS: a5 Data bit 2 = 1
+PASS: a5 Data bit 3 = 0
+PASS: a5 Data bit 4 = 0
+PASS: a5 Data bit 5 = 1
+PASS: a5 Data bit 6 = 0
+PASS: a5 Data bit 7 = 1
+PASS: Stop bit for a5
+PASS: Busy LOW for a5
+
+All UART data pattern tests completed
+physical_design/uart_asic/power_analysis/uart_gatelevel_tb.v:134: $finish called at 5208151000 (1ps)

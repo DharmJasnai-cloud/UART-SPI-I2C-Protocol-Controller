@@ -1,0 +1,11 @@
+{
+    "DESIGN_NAME": "and_gate_chip",
+    "VERILOG_FILES": "dir::src/and_gate_chip.v",
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 10,
+    "PDK": "sky130A",
+    "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+    "FP_SIZING": "absolute",
+    "DIE_AREA": [0, 0, 300, 300],
+    "CORE_AREA": [20, 20, 280, 280]
+}
