@@ -1,21 +1,24 @@
 # UART-SPI-I2C Protocol Controller
 
 A Verilog-based digital design project focused on RTL development,
-simulation, synthesis, and ASIC physical design using SkyWater Sky130.
+functional verification, synthesis, and ASIC physical design using
+the SkyWater Sky130 PDK.
 
-## Current Status
+## Project Status
 
-- UART transmitter: Implemented.
-- Baud-rate generator: Implemented.
-- UART ASIC physical design: Completed.
+- UART baud-rate generator: Implemented.
+- UART transmitter: Implemented and verified.
+- UART receiver: Implemented and verified.
+- Integrated full-duplex UART: Implemented and verified.
+- UART Sky130 ASIC implementation: Completed.
 - AND-gate ASIC learning project: Completed.
-- SPI: Planned.
-- I2C: Planned.
-- Integrated protocol controller: Planned.
+- SPI master: Planned.
+- I2C master: Planned.
+- Multi-protocol integration: Planned.
 
 ## UART Features
 
-- 8-bit UART transmission.
+- 8-bit UART transmission and reception.
 - One start bit and one stop bit.
 - LSB-first transmission.
 - Synchronous active-high reset.
@@ -23,87 +26,110 @@ simulation, synthesis, and ASIC physical design using SkyWater Sky130.
 - Configurable clock frequency and baud rate.
 - Default clock: 50 MHz.
 - Default baud rate: 9600.
+- Full-duplex TX and RX integration.
 
 ## Verification
 
-- UART RTL top-level: 50 checks passed.
-- Sky130 gate-level simulation: 60 checks passed.
-- Verilator lint: No reported warnings after correction.
-- Test patterns: 00, FF, 55, AA, A5.
+- Baud-rate generator, transmitter, receiver, and integrated RTL testbenches completed.
+- TX patterns: 00, FF, 55, AA, A5.
+- RX patterns: 00, FF, 55, AA, A5.
+- Full-duplex test: TX C3 and RX 3C.
+- Production gate-level simulation completed.
+- Verilator RTL lint clean after corrections.
 
 ## ASIC Physical Design
 
-Technology: SkyWater Sky130A.
-Flow: OpenLane and OpenROAD.
-Selected UART run: UART_ASIC_03.
+- Technology: SkyWater Sky130A.
+- Standard-cell library: `sky130_fd_sc_hd`.
+- Flow: OpenLane and OpenROAD.
+- Integrated run: `UART_FULL_CLASSIC_01`.
 
 | Parameter | Result |
 |---|---:|
-| Die dimensions | 160 x 160 um |
-| Die area | 25,600 um2 |
-| Core area | 13,988.4 um2 |
-| Instance area | 1,816.74 um2 |
-| Utilization | 12.99% |
+| Standard-cell instances | 642 |
+| Standard-cell area | 4292.87 µm² |
+| Core utilization | 22.65% |
+| Flip-flops | 70 |
+| Clock period constraint | 20 ns |
 
-DRC, LVS and antenna checks passed.
+Selected GDSII layouts:
 
-Timing qualification: Fallback SDC constraints were used.
-Formal EQY equivalence checking was skipped.
+- `physical_design/gds/uart_top.gds`
+- `physical_design/gds/uart_receiver.gds`
+- `physical_design/gds/uart_full_top.gds`
+
+DRC, LVS, and antenna checks passed for the selected integrated run.
+Remaining physical-design limitations are documented in
+[UART Design Status](docs/UART_STATUS.md).
 
 ## Power Estimation
 
-Tool: OpenROAD report_power.
-Library corner: Sky130 TT, 25 C, 1.80 V.
+Activity-based OpenROAD power estimation using simulated VCD activity:
 
-| Component | Estimated power |
+| Design | Estimated power |
 |---|---:|
-| Sequential | 55.78857 uW |
-| Combinational | 0.16561 uW |
-| Clock | 51.20725 uW |
-| Total | 107.1615 uW |
+| Transmitter-focused design | 107.16 µW |
+| Receiver design | Approximately 92 µW |
+| Integrated UART | Approximately 313 µW |
 
-OpenROAD reported 13 annotated pin activities. Internal-net activity
-annotation is not complete, so this is a preliminary simulation-based
-estimate, not a measurement from fabricated silicon.
+These are simulation-based estimates, not measurements from fabricated
+silicon. Results depend on workload and switching-activity annotation.
 
-See:
-physical_design/uart_asic/power_analysis/POWER_ANALYSIS.md
+## UART Waveforms
 
-## Layout Preview
+### Transmitter
+![UART transmitter waveform](docs/images/uart_transmitter_waveform.png)
 
-![UART ASIC layout](results/uart/uart_asic_layout.png)
+### Receiver
+![UART receiver waveform](docs/images/uart_receiver_waveform.png)
 
-Final UART GDS: `physical_design/gds/uart_top.gds`.
+### Integrated UART
+![Integrated UART waveform](docs/images/uart_integrated_waveform.png)
+
+## ASIC Layout Previews
+
+### Full-chip layout
+![UART full-chip layout](docs/images/uart_full_chip_layout.png)
+
+### Zoomed routing view
+![UART zoomed layout](docs/images/uart_zoomed_layout.png)
+
+### Integrated UART top-level view
+![Integrated UART top-level layout](docs/images/uart_top_layout.png)
 
 ## Repository Structure
 
-- rtl/                 Verilog source files
-- tb/                  Testbenches
-- sim/                 Simulation waveforms
-- synthesis/           Netlists and synthesis reports
-- physical_design/gds/ Final GDS layouts
-- physical_design/lef/ LEF files
-- physical_design/def/ DEF files
-- physical_design/reports/ Physical-design reports
-- results/             Project images
+| Directory | Contents |
+|---|---|
+| `rtl/` | Verilog RTL modules |
+| `tb/` | Simulation testbenches |
+| `sim/waveforms/` | VCD simulation waveforms |
+| `synthesis/netlist/` | Synthesized netlists |
+| `synthesis/reports/` | Synthesis and mapping reports |
+| `physical_design/` | ASIC physical-design files |
+| `physical_design/gds/` | Selected GDSII layouts |
+| `docs/` | Documentation and screenshots |
 
 ## Tools
 
 Verilog, Icarus Verilog, GTKWave, Verilator, Yosys,
-OpenLane, OpenROAD, Sky130 PDK and KLayout.
+OpenLane, OpenROAD, SkyWater Sky130 PDK, and KLayout.
 
-## Run UART Simulation
+## Run Integrated UART RTL Simulation
+
+From the repository root:
 
 ```bash
-iverilog -g2012 -o sim/uart_top_sim.vvp \
-rtl/uart/baud_rate_generator.v \
-rtl/uart/uart_transmitter.v \
-rtl/uart/uart_top.v \
-tb/uart/uart_top_tb.v
+iverilog -g2012 -s uart_top_tb -o /tmp/uart_top_tb \
+  tb/uart/uart_top_tb.v \
+  rtl/uart/baud_rate_generator.v \
+  rtl/uart/uart_transmitter.v \
+  rtl/uart/uart_receiver.v \
+  rtl/uart/uart_top.v
 
-vvp sim/uart_top_sim.vvp
-
+vvp /tmp/uart_top_tb
 ```
+
 ## Future Work
 
 - Implement SPI master.
