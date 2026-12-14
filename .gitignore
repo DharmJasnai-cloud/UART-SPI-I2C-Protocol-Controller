@@ -19,3 +19,7 @@ Thumbs.db
 
 # Duplicate diagnostic power log
 physical_design/uart_asic/power_analysis/power_scope_test.log
+
+# Large UART production gate-level VCD files
+sim/waveforms/uart_top_production_gatelevel.vcd
+sim/waveforms/uart_receiver_production_gatelevel.vcd

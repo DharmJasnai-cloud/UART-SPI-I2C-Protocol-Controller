@@ -1,3 +1,4 @@
+
 `timescale 1ns/1ps
 
 module uart_top #(
@@ -6,14 +7,24 @@ module uart_top #(
 )(
     input wire clk,
     input wire rst,
+
+    // Transmitter inputs
     input wire wr_en,
     input wire [7:0] data_in,
 
+    // Receiver input
+    input wire rx,
+
+    // Transmitter outputs
     output wire busy,
-    output wire tx
+    output wire tx,
+
+    // Receiver outputs
+    output wire [7:0] data_out,
+    output wire data_valid
 );
 
-    // Internal baud tick signal
+    // Internal baud tick for transmitter
     wire baud_tick;
 
     // Baud rate generator
@@ -37,4 +48,17 @@ module uart_top #(
         .tx(tx)
     );
 
+    // UART receiver
+    uart_receiver #(
+        .CLK_FREQ(CLK_FREQ),
+        .BAUD_RATE(BAUD_RATE)
+    ) uart_rx (
+        .clk(clk),
+        .rst(rst),
+        .rx(rx),
+        .data_out(data_out),
+        .data_valid(data_valid)
+    );
+
 endmodule
+
