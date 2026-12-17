@@ -1,0 +1,22 @@
+{
+    "DESIGN_NAME": "protocol_controller_top",
+    "VERILOG_FILES": [
+        "dir::../../rtl/uart/baud_rate_generator.v",
+        "dir::../../rtl/uart/uart_transmitter.v",
+        "dir::../../rtl/uart/uart_receiver.v",
+        "dir::../../rtl/uart/uart_top.v",
+        "dir::../../rtl/spi/spi_master.v",
+        "dir::../../rtl/spi/spi_slave.v",
+        "dir::../../rtl/spi/spi_top.v",
+        "dir::../../rtl/i2c/i2c_master.v",
+        "dir::../../rtl/i2c/i2c_top.v",
+        "dir::../../rtl/top/protocol_controller_top.v"
+    ],
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 20,
+    "PDK": "sky130A",
+    "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+    "FP_SIZING": "absolute",
+    "DIE_AREA": [0, 0, 180, 180],
+    "CORE_AREA": [20, 20, 160, 160]
+}

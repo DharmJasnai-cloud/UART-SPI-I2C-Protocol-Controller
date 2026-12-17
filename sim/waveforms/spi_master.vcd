@@ -1,0 +1,254 @@
+$date
+	Tue Dec 15 18:55:53 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module spi_master_tb $end
+$var wire 1 ! sclk $end
+$var wire 8 " rx_data [7:0] $end
+$var wire 1 # mosi $end
+$var wire 1 $ done $end
+$var wire 1 % cs_n $end
+$var wire 1 & busy $end
+$var reg 1 ' clk $end
+$var reg 1 ( miso $end
+$var reg 1 ) rst $end
+$var reg 8 * slave_data [7:0] $end
+$var reg 1 + start $end
+$var reg 8 , tx_data [7:0] $end
+$var reg 8 - tx_received [7:0] $end
+$var integer 32 . rx_bit_count [31:0] $end
+$var integer 32 / tx_bit_count [31:0] $end
+$scope module uut $end
+$var wire 1 ' clk $end
+$var wire 1 ( miso $end
+$var wire 1 ) rst $end
+$var wire 1 + start $end
+$var wire 8 0 tx_data [7:0] $end
+$var parameter 2 1 DONE $end
+$var parameter 2 2 IDLE $end
+$var parameter 2 3 TRANSFER $end
+$var reg 3 4 bit_count [2:0] $end
+$var reg 1 & busy $end
+$var reg 1 % cs_n $end
+$var reg 1 $ done $end
+$var reg 1 # mosi $end
+$var reg 8 5 rx_data [7:0] $end
+$var reg 8 6 rx_shift [7:0] $end
+$var reg 1 ! sclk $end
+$var reg 2 7 state [1:0] $end
+$var reg 7 8 tx_shift [6:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b1 3
+b0 2
+b10 1
+$end
+#0
+$dumpvars
+bx 8
+bx 7
+bx 6
+bx 5
+bx 4
+b10100101 0
+b0 /
+b0 .
+b0 -
+b10100101 ,
+0+
+b111100 *
+1)
+0(
+0'
+x&
+x%
+x$
+x#
+bx "
+x!
+$end
+#5000
+0$
+0&
+1%
+0!
+0#
+b0 4
+b0 "
+b0 5
+b0 6
+b0 8
+b0 7
+1'
+#10000
+0'
+#15000
+1'
+#20000
+0)
+0'
+#25000
+1'
+#30000
+1+
+0'
+#35000
+b1 7
+1&
+0%
+1#
+b100101 8
+1'
+#40000
+0+
+0'
+#45000
+b1 /
+b1 -
+1!
+1'
+#50000
+0'
+#55000
+b1 .
+b1 4
+0#
+b1001010 8
+0!
+1'
+#60000
+0'
+#65000
+b10 /
+b10 -
+1!
+1'
+#70000
+0'
+#75000
+b10 .
+1(
+b10 4
+1#
+b10100 8
+0!
+1'
+#80000
+0'
+#85000
+b11 /
+b101 -
+b1 6
+1!
+1'
+#90000
+0'
+#95000
+b11 .
+b11 4
+0#
+b101000 8
+0!
+1'
+#100000
+0'
+#105000
+b100 /
+b1010 -
+b11 6
+1!
+1'
+#110000
+0'
+#115000
+b100 .
+b100 4
+b1010000 8
+0!
+1'
+#120000
+0'
+#125000
+b101 /
+b10100 -
+b111 6
+1!
+1'
+#130000
+0'
+#135000
+b101 .
+b101 4
+1#
+b100000 8
+0!
+1'
+#140000
+0'
+#145000
+b110 /
+b101001 -
+b1111 6
+1!
+1'
+#150000
+0'
+#155000
+b110 .
+0(
+b110 4
+0#
+b1000000 8
+0!
+1'
+#160000
+0'
+#165000
+b111 /
+b1010010 -
+b11110 6
+1!
+1'
+#170000
+0'
+#175000
+b111 .
+b111 4
+1#
+b0 8
+0!
+1'
+#180000
+0'
+#185000
+b1000 /
+b10100101 -
+b111100 6
+1!
+1'
+#190000
+0'
+#195000
+b10 7
+0!
+1'
+#200000
+0'
+#205000
+b0 7
+1$
+0&
+1%
+0#
+b111100 "
+b111100 5
+1'
+#206000
