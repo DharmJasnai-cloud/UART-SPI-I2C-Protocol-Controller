@@ -1,149 +1,199 @@
 # UART-SPI-I2C Protocol Controller
 
-A Verilog-based digital design project focused on RTL development,
-functional verification, synthesis, and ASIC physical design using
-the SkyWater Sky130 PDK.
+A multi-protocol digital controller designed in **Verilog HDL**, integrating UART, SPI, and I2C communication interfaces into a single top-level design. The project covers the complete digital-design workflow, from RTL development and functional verification to synthesis, standard-cell mapping, and ASIC physical design using the **SkyWater Sky130A PDK**.
 
-## Project Status
+**[GitHub Repository](https://github.com/DharmJasnai-cloud/UART-SPI-I2C-Protocol-Controller)**
 
-- UART baud-rate generator: Implemented.
-- UART transmitter: Implemented and verified.
-- UART receiver: Implemented and verified.
-- Integrated full-duplex UART: Implemented and verified.
-- UART Sky130 ASIC implementation: Completed.
-- AND-gate ASIC learning project: Completed.
-- SPI master: Planned.
-- I2C master: Planned.
-- Multi-protocol integration: Planned.
+## Project Overview
 
-## UART Features
+This project implements three widely used serial communication protocols and integrates them through a common protocol-selection interface.
 
-- 8-bit UART transmission and reception.
-- One start bit and one stop bit.
-- LSB-first transmission.
-- Synchronous active-high reset.
-- Busy status output.
+The design was developed and evaluated using open-source EDA tools, including Icarus Verilog, GTKWave, Verilator, Yosys, OpenLane, OpenROAD, and KLayout.
+
+## Key Features
+
+- Modular Verilog RTL architecture.
+- UART transmitter and receiver with full-duplex integration.
+- SPI master and slave communication.
+- I2C master with read/write transactions and ACK handling.
+- Integrated top-level protocol selection.
+- Functional simulation and waveform verification.
+- Verilator RTL linting.
+- Generic synthesis and Sky130 standard-cell mapping.
+- ASIC floorplanning, placement, clock-tree synthesis, routing, and GDSII generation.
+- DRC and LVS verification.
+
+## Architecture
+
+The top-level controller selects one of the three protocol blocks using `protocol_select`.
+
+| `protocol_select` | Selected protocol |
+|---|---|
+| `2'b00` | UART |
+| `2'b01` | SPI |
+| `2'b10` | I2C |
+| `2'b11` | Reserved |
+
+The protocol blocks operate through their respective interfaces. The selector should remain stable during an active transaction.
+
+## Implemented Protocols
+
+### UART
+
+- Baud-rate generator.
+- 8-bit transmitter and receiver.
+- Start-bit and stop-bit handling.
+- LSB-first serial transmission.
+- Full-duplex UART integration.
 - Configurable clock frequency and baud rate.
-- Default clock: 50 MHz.
-- Default baud rate: 9600.
-- Full-duplex TX and RX integration.
+- Default configuration: 50 MHz clock and 9600 baud.
 
-## Verification
+### SPI
 
-- Baud-rate generator, transmitter, receiver, and integrated RTL testbenches completed.
-- TX patterns: 00, FF, 55, AA, A5.
-- RX patterns: 00, FF, 55, AA, A5.
-- Full-duplex test: TX C3 and RX 3C.
-- Production gate-level simulation completed.
-- Verilator RTL lint clean after corrections.
+- SPI master and slave RTL.
+- Full-duplex data transfer.
+- Serial clock and chip-select control.
+- Verified using master-to-slave and slave-to-master transactions.
+- Current implementation uses SPI Mode 0.
+
+### I2C
+
+- I2C master RTL.
+- START and STOP condition generation.
+- Data write and read operations.
+- ACK handling.
+- Open-drain SDA control interface; an appropriate pull-up is required on the physical bus.
+
+## Functional Verification
+
+The integrated testbench verifies communication across all three protocols.
+
+| Test | Result |
+|---|---|
+| UART loopback — `A5` | PASS |
+| SPI master-to-slave — `A5` | PASS |
+| SPI slave-to-master — `3C` | PASS |
+| I2C write — `A5` with ACK | PASS |
+| I2C read — `3C` with ACK | PASS |
+
+**Result: ALL PROTOCOL INTEGRATION TESTS PASSED.**
+
+Additional verification:
+- Verilator RTL lint: passed.
+- Generic Yosys synthesis: completed.
+- Sky130 standard-cell mapping: completed.
+- Flattened mapped-netlist check: 0 problems.
+
+## Synthesis Results
+
+| Metric | Result |
+|---|---:|
+| Flattened Sky130 mapped cell area | 7,438.384 µm² |
+| OpenLane synthesis cell area | 8,927.312 µm² |
+| OpenLane sequential cell area | 4,157.7376 µm² |
+
+The two area figures come from different synthesis flows and should not be treated as directly interchangeable.
 
 ## ASIC Physical Design
 
-- Technology: SkyWater Sky130A.
-- Standard-cell library: `sky130_fd_sc_hd`.
-- Flow: OpenLane and OpenROAD.
-- Integrated run: `UART_FULL_CLASSIC_01`.
+The integrated design was implemented using:
 
-| Parameter | Result |
-|---|---:|
-| Standard-cell instances | 642 |
-| Standard-cell area | 4292.87 µm² |
-| Core utilization | 22.65% |
-| Flip-flops | 70 |
-| Clock period constraint | 20 ns |
+- **PDK:** SkyWater Sky130A
+- **Standard-cell library:** `sky130_fd_sc_hd`
+- **Physical-design flow:** OpenLane / OpenROAD
+- **Layout format:** GDSII
+- **Clock-period constraint:** 20 ns
+- **Die dimensions:** 180 µm × 180 µm
+- **Core dimensions:** 140 µm × 140 µm
 
-Selected GDSII layouts:
+### Physical verification
 
-- `physical_design/gds/uart_top.gds`
-- `physical_design/gds/uart_receiver.gds`
-- `physical_design/gds/uart_full_top.gds`
-
-DRC, LVS, and antenna checks passed for the selected integrated run.
-Remaining physical-design limitations are documented in
-[UART Design Status](docs/UART_STATUS.md).
-
-## Power Estimation
-
-Activity-based OpenROAD power estimation using simulated VCD activity:
-
-| Design | Estimated power |
-|---|---:|
-| Transmitter-focused design | 107.16 µW |
-| Receiver design | Approximately 92 µW |
-| Integrated UART | Approximately 313 µW |
-
-These are simulation-based estimates, not measurements from fabricated
-silicon. Results depend on workload and switching-activity annotation.
-
-## UART Waveforms
-
-### Transmitter
-![UART transmitter waveform](docs/images/uart_transmitter_waveform.png)
-
-### Receiver
-![UART receiver waveform](docs/images/uart_receiver_waveform.png)
-
-### Integrated UART
-![Integrated UART waveform](docs/images/uart_integrated_waveform.png)
-
-## ASIC Layout Previews
-
-### Full-chip layout
-![UART full-chip layout](docs/images/uart_full_chip_layout.png)
-
-### Zoomed routing view
-![UART zoomed layout](docs/images/uart_zoomed_layout.png)
-
-### Integrated UART top-level view
-![Integrated UART top-level layout](docs/images/uart_top_layout.png)
-
-## Repository Structure
-
-| Directory | Contents |
+| Check | Result |
 |---|---|
-| `rtl/` | Verilog RTL modules |
-| `tb/` | Simulation testbenches |
-| `sim/waveforms/` | VCD simulation waveforms |
-| `synthesis/netlist/` | Synthesized netlists |
-| `synthesis/reports/` | Synthesis and mapping reports |
-| `physical_design/` | ASIC physical-design files |
-| `physical_design/gds/` | Selected GDSII layouts |
-| `docs/` | Documentation and screenshots |
+| OpenLane flow | 78/78 stages completed |
+| Magic DRC | 0 violations |
+| KLayout DRC | 0 violations |
+| LVS | Passed |
+| Antenna check | Passed |
 
-## Tools
+The implementation also has documented timing and annotation limitations, including slow-corner maximum-slew violations and unannotated nets. It is an educational ASIC implementation, not a fabrication-ready signoff result.
 
-Verilog, Icarus Verilog, GTKWave, Verilator, Yosys,
-OpenLane, OpenROAD, SkyWater Sky130 PDK, and KLayout.
+### Estimated power
 
-## Run Integrated UART RTL Simulation
+OpenROAD activity-based power estimation reported approximately **0.501 mW** at the reported nominal slow corner.
 
-From the repository root:
-
-```bash
-iverilog -g2012 -s uart_top_tb -o /tmp/uart_top_tb \
-  tb/uart/uart_top_tb.v \
-  rtl/uart/baud_rate_generator.v \
-  rtl/uart/uart_transmitter.v \
-  rtl/uart/uart_receiver.v \
-  rtl/uart/uart_top.v
-
-vvp /tmp/uart_top_tb
-```
-
-## Future Work
-
-- Implement SPI master.
-- Implement I2C master.
-- Add protocol-selection logic.
-- Integrate and verify all three protocols.
+This is a simulation-based estimate, not a measurement from fabricated silicon.
 
 ## Project Screenshots
 
 ### Integrated ASIC Layout
-![Integrated ASIC Layout](docs/images/protocol_controller_top_layout.png)
+
+![Integrated UART-SPI-I2C ASIC layout](docs/images/protocol_controller_top_layout.png)
 
 ### SPI Master Simulation
-![SPI Master Waveform](docs/images/spi_master_waveform.png)
+
+![SPI master waveform](docs/images/spi_master_waveform.png)
 
 ### I2C Master Simulation
-![I2C Master Waveform](docs/images/i2c_master_waveform.png)
+
+![I2C master waveform](docs/images/i2c_master_waveform.png)
+
+## Repository Structure
+
+```text
+UART-SPI-I2C-Protocol-Controller/
+├── rtl/
+│   ├── uart/
+│   ├── spi/
+│   ├── i2c/
+│   └── top/
+├── tb/
+│   ├── uart/
+│   ├── spi/
+│   ├── i2c/
+│   └── top/
+├── sim/
+│   └── waveforms/
+├── synthesis/
+│   ├── netlist/
+│   └── reports/
+├── physical_design/
+│   ├── protocol_controller_asic/
+│   └── gds/
+└── docs/
+    └── images/
+```
+
+## Tools and Technologies
+
+| Category | Tools |
+|---|---|
+| RTL design | Verilog HDL |
+| Simulation | Icarus Verilog |
+| Waveform analysis | GTKWave |
+| RTL linting | Verilator |
+| Logic synthesis | Yosys |
+| ASIC implementation | OpenLane, OpenROAD |
+| PDK | SkyWater Sky130A |
+| Layout inspection | KLayout |
+| Version control | Git, GitHub |
+
+## Learning Outcomes
+
+- RTL design and modular hardware architecture.
+- FSM-based serial protocol implementation.
+- Testbench development and functional debugging.
+- Waveform-based verification.
+- Logic synthesis and standard-cell mapping.
+- ASIC physical-design flow and GDSII generation.
+- Timing, area, power, DRC, and LVS report interpretation.
+
+## Author
+
+**Dharm Jasani**  
+Electronics and Communication Engineering  
+SVNIT Surat
+
+---
+
+*Developed as a hands-on digital VLSI design and ASIC implementation project.*
