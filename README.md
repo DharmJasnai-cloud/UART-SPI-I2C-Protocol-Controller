@@ -197,3 +197,8 @@ SVNIT Surat
 ---
 
 *Developed as a hands-on digital VLSI design and ASIC implementation project.*
+### Integrated UART-SPI-I2C Simulation
+
+The integrated testbench verifies UART, SPI, and I2C protocol selection and operation in a single simulation.
+
+![Integrated Protocol Controller Waveform](docs/images/protocol_controller_waveform.png)
