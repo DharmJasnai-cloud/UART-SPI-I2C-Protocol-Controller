@@ -136,3 +136,14 @@ vvp /tmp/uart_top_tb
 - Implement I2C master.
 - Add protocol-selection logic.
 - Integrate and verify all three protocols.
+
+## Project Screenshots
+
+### Integrated ASIC Layout
+![Integrated ASIC Layout](docs/images/protocol_controller_top_layout.png)
+
+### SPI Master Simulation
+![SPI Master Waveform](docs/images/spi_master_waveform.png)
+
+### I2C Master Simulation
+![I2C Master Waveform](docs/images/i2c_master_waveform.png)
